@@ -114,10 +114,10 @@ Spring boot java application that invokes rest calls to the api gateway service 
 * Attach load-balancers to the auto-scaling groups
 
 
-###References:
-<http://martinfowler.com/articles/microservices.html>
-<http://martinfowler.com/microservices/>
-<http://microservices.io/>
+###References:  
+<http://martinfowler.com/articles/microservices.html>  
+<http://martinfowler.com/microservices/>  
+<http://microservices.io/>  
 
 
 
