@@ -30,3 +30,5 @@ In contrast with a traditional monolithic application where the main thread comm
 ## Project Architecture Diagram:
 
 
+
+
