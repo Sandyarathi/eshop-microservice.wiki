@@ -39,9 +39,9 @@ Hosted as Docker containers on AWS EC2 instances
 All services and messaging queues are hosted as Docker container on AWS
 * **api-gateway-microservice:** Spring boot Java application that receives requests from the Web-app and then initiates the necessary individual service rest calls and then aggregates data and sends a single response to the client. Hosted as Docker container on AWS. The gateway service acts as the entry point to the application.
 * **customer-microservice**: Spring boot Java application that exposes rest api’s, to the gateway service, to receive and respond to any customer related requests like
-  ** CREATE customer details
-  ** AUTHENTICATE customer login
-  ** SEND Email Task to messaging queue
+  * CREATE customer details
+  * AUTHENTICATE customer login
+  * SEND Email Task to messaging queue
 This micro-service interacts with Cassandra database server to store and retrieve all customer related information. This microservice also sends email tasks to a RabbitMQ messaging queue server, upon successful customer registration.
 * **email-microservice:** Spring boot java application that acts as a Rabbit MQ message queue task listener and sends registration email to the customers registered email id.
 ** RECEIVE Email Task from messaging queue
