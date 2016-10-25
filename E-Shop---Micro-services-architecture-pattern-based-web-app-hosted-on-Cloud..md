@@ -68,42 +68,57 @@ Spring boot java application that invokes rest calls to the api gateway service 
 * Decomposition – The application is divided to multiple app components(microservices) which enables the components to be scaled independently.
 * Workload – The application is expected to have different workloads and hence the individual components are deployed on multiple instances to balance the workload.
 * Data(State)
-o	Customer Module -  2 Customer Docker containers access 1 Cassandra host container
-♣	State-less (if only 1 instance is running)
-♣	State-full (if more than 1 instance is running)
-o	Products Module – All instances connect to an external mongo database hosted on mongoLab
-♣	Processing component is state-less
-♣	Data component is state-full
-o	Inventory Module– All instances connect to an external mongo database hosted on mongoLab
-♣	Processing component is state-less
-♣	Data component is state-full
-o	Gateway Module - Stateless
+ * Customer Module -  2 Customer Docker containers access 1 Cassandra host container
+  * State-less (if only 1 instance is running)
+  * State-full (if more than 1 instance is running)
+* Products Module – All instances connect to an external mongo database hosted on mongoLab
+  * Processing component is state-less
+  * Data component is state-full
+* Inventory Module– All instances connect to an external mongo database hosted on mongoLab
+  * Processing component is state-less
+  * Data component is state-full
+* Gateway Module - Stateless
 * Data(Consistency) – The individual data components used are NoSQl database servers and thus inherently employ eventual consistency.
 * Communication — 
-o	RabbitMQ is used for communication between customer and Email microservices – Asynchronous Communication
-o	The rest of the modules interact via REST calls – Synchronous Communication
+  * RabbitMQ is used for communication between customer and Email microservices – Asynchronous Communication
+  * The rest of the modules interact via REST calls – Synchronous Communication
 * Scalability
-o	All the instances are launched in auto-scaling groups deployed to more than 1 availability zone. Thus new instances are launched when the demand rises.
+  * All the instances are launched in auto-scaling groups deployed to more than 1 availability zone. Thus new instances are launched when the demand rises.
 * Availability
-o	Environment based availability—All the instances are launched on Amazon AWS -EC2 instances which are highly available with 99.95% SLA.
+  * Environment based availability—All the instances are launched on Amazon AWS -EC2 instances which are highly available with 99.95% SLA.
 
 ###Existing cloud services/features leveraged:
-♣	Docker containers for hosting the individual service module
-♣	Amazon Web Services- EC2 instances for deploying the Docker containers
-♣	Auto-scaling scaling group
-♣	Amazon CloudWatch - for monitoring various metrics of EC2 instances
-♣	MongoLab for hosting the Mongo Database server
+♣	Docker containers for hosting the individual service module  
+♣	Amazon Web Services- EC2 instances for deploying the Docker containers  
+♣	Auto-scaling scaling group  
+♣	Amazon CloudWatch - for monitoring various metrics of EC2 instances  
+♣	MongoLab for hosting the Mongo Database server  
 
 ###Technology Stack:
 
-♣	Platform: Spring MVC, Docker, AWS EC2, Mongo Lab
-♣	Technologies: Spring Boot, Apache Cassandra, RabbitMQ, MongoDB
-♣	Frameworks: Spring MVC, REST, Maven build plugins
-♣	Languages: Java, jQuery, JSP, AJAX, HTML, CSS, CQL
+♣	Platform: Spring MVC, Docker, AWS EC2, Mongo Lab  
+♣	Technologies: Spring Boot, Apache Cassandra, RabbitMQ, MongoDB  
+♣	Frameworks: Spring MVC, REST, Maven build plugins  
+♣	Languages: Java, jQuery, JSP, AJAX, HTML, CSS, CQL  
 
 ###Design Trade-offs:
 
 ♣	Added development & deployment of a gateway service to avoid multiple api network calls from client and to handle diverse response formats.
+
+###Future-work & Improvements:
+* Integrate Order Service and Review Service API
+* Make use of an API gateway service provided by AWS for automatic routing
+* Make use of AWS Elastic Container Service to manage and deploy all the service containers
+* Implement service discovery
+* Develop an automated deployment workflow using Dev-Ops methodologies like Jenkins, Docker Hub, Travis
+* Attach load-balancers to the auto-scaling groups
+
+
+###References:
+<http://martinfowler.com/articles/microservices.html>
+<http://martinfowler.com/microservices/>
+<http://microservices.io/>
+
 
 
 
