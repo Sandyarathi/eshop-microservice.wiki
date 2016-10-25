@@ -1,7 +1,5 @@
 Welcome to E-Shop Wiki
 
-# **E-Shop - Micro-services architecture pattern based web app hosted on Cloud.**  
-
 ## **Task to tackle:**
 
 To design and develop a cloud native application that is implemented using the Micro-services architecture pattern and leverages on features of Amazon Web Services and Docker container technology.  
@@ -29,6 +27,6 @@ In contrast with a traditional monolithic application where the main thread comm
 
 ## Project Architecture Diagram:
 
-
+![EShop-Architecture](https://github.com/Sandyarathi/eshop-microservice/blob/master/wiki-images/Architecture.png)
 
 
