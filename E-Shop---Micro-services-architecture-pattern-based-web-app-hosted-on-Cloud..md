@@ -29,4 +29,32 @@ In contrast with a traditional monolithic application where the main thread comm
 
 ![EShop-Architecture](https://github.com/Sandyarathi/eshop-microservice/blob/master/wiki-images/Architecture.png)
 
+### Database Tier: 
+Hosted as Docker containers on AWS EC2 instances
+* NoSQL 
+* Used Apache Cassandra for Customer data
+* Used MongoDB for Product & Inventory data
+
+###Middle Tier:
+All services and messaging queues are hosted as Docker container on AWS
+* api-gateway-microservice: Spring boot Java application that receives requests from the Web-app and then initiates the necessary individual service rest calls and then aggregates data and sends a single response to the client. Hosted as Docker container on AWS. The gateway service acts as the entry point to the application.
+* customer-microservice: Spring boot Java application that exposes rest api’s, to the gateway service, to receive and respond to any customer related requests like
+** CREATE customer details
+** AUTHENTICATE customer login
+** SEND Email Task to messaging queue
+This micro-service interacts with Cassandra database server to store and retrieve all customer related information. This microservice also sends email tasks to a RabbitMQ messaging queue server, upon successful customer registration.
+•	email-microservice: Spring boot java application that acts as a Rabbit MQ message queue task listener and sends registration email to the customers registered email id.
+o	RECEIVE Email Task from messaging queue
+o	SEND EMAIL using Java messaging service(JMS)
+•	product-microservice: Spring boot java application that exposes rest api’s to the gateway service to receive and respond to any request about product basic information like
+o	GET basic product info
+o	GET list of all products
+o	CREATE product data
+This microservice interacts with the Mongo database server to store and retrieve the product basic information.
+•	Inventory-microservice: Spring boot java application that exposes rest api’s to the gateway and product microservice to receive and respond to any request about product inventory information like available stock.
+o	GET available stock
+o	CREATE inventory data
+
+Web-Tier: Spring boot java application that invokes rest calls to the api gateway service and interprets the JSON response data and displays it on a Web browser using AJAX, jQuery, HTML & CSS.
+
 
