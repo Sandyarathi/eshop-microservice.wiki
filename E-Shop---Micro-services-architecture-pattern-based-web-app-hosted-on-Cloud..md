@@ -55,6 +55,7 @@ This microservice interacts with the Mongo database server to store and retrieve
  * GET available stock
  * CREATE inventory data
 
-###Web-Tier: Spring boot java application that invokes rest calls to the api gateway service and interprets the JSON response data and displays it on a Web browser using AJAX, jQuery, HTML & CSS.
+###Web-Tier:  
+Spring boot java application that invokes rest calls to the api gateway service and interprets the JSON response data and displays it on a Web browser using AJAX, jQuery, HTML & CSS.
 
 
